@@ -56,7 +56,7 @@ export const playbackReportStorageKey = (providerId: string): string => (
 /*
  * The stored listening report setting of `providerId`, read and written here only. The new keys are spelt
  * `PLAYBACK_REPORT_KEY_PREFIX + providerId` at the call, which is how the storage key registry
- * (dev/dedicatus/storageKeys.mjs, D507) reads a key with a variable part: as `folia_playback_report:*`.
+ * (src/services/settingsTransfer/settingDestinations.ts, D507) reads a key with a variable part: as `folia_playback_report:*`.
  */
 const readStoredPlaybackReport = (providerId: string): boolean => {
     const legacyKey = LEGACY_PLAYBACK_REPORT_KEYS[providerId];
@@ -402,6 +402,7 @@ export const useAudioSettingsStore = create<AudioSettingsState>((set, get) => ({
         setStatusMessage({
             type: 'info',
             text: i18n.t('notifications.' + (behavior === 'next' ? 'queueInsertNext' : 'queueAppend')),
+            channel: 'setting:queue_add_behavior',
         });
     },
     handleToggleAutoPlayOnLaunch: (enable) => {
@@ -410,6 +411,7 @@ export const useAudioSettingsStore = create<AudioSettingsState>((set, get) => ({
         setStatusMessage({
             type: 'info',
             text: i18n.t('notifications.' + (enable ? 'autoPlayOnLaunchOn' : 'autoPlayOnLaunchOff')),
+            channel: `setting:${AUTO_PLAY_ON_LAUNCH_KEY}`,
         });
     },
     handleToggleTranscodeFallback: (enable) => {
@@ -549,7 +551,7 @@ export const useAudioSettingsStore = create<AudioSettingsState>((set, get) => ({
         setStatusMessage({
             type: 'success',
             text: i18n.t(`player.${loopModeKey}`),
-            nonce: Date.now(),
+            channel: 'play-mode',
         });
     },
     handleToggleLoopMode: (isFmMode = false) => {
